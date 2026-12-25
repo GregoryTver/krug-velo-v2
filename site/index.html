@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Круг — веломастерская: настройка, мойка и доставка велосипеда</title>
+<meta name="description" content="Настройка велосипеда — 1 200 ₽, мойка — 600 ₽, доставка — 400 ₽. Отметьте услуги, сразу увидите сумму и оставьте заявку.">
+<meta name="color-scheme" content="light dark">
+<script>
+  document.documentElement.classList.add('js');
+  document.documentElement.dataset.theme =
+    localStorage.getItem('theme') ||
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Включить тёмную тему" title="Переключить тему">
+  <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="12" cy="12" r="4.4"/>
+    <path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M19.4 4.6l-1.7 1.7M6.3 17.7l-1.7 1.7"/>
+  </svg>
+  <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+  <span class="theme-toggle__label">Тема</span>
+</button>
+
+<button class="to-top" id="to-top" type="button" aria-label="Наверх" title="Наверх" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<header class="hero">
+  <div class="hero__panel">
+    <p class="brand">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="12" cy="12" r="2" fill="currentColor"/>
+      </svg>
+      Круг · веломастерская
+    </p>
+    <h1 class="hero__title">
+      <span class="hero__title-top">Настройка, мойка и&nbsp;доставка велосипеда</span>
+      <span class="hero__title-main">Подготовим велосипед к&nbsp;сезону</span>
+    </h1>
+    <p class="hero__lead">Отметьте услуги — сумма появится сразу. Оставьте имя и&nbsp;контакт, и&nbsp;мы свяжемся с&nbsp;вами, чтобы договориться.</p>
+    <a class="btn btn--primary" href="#calc">Рассчитать стоимость</a>
+  </div>
+  <figure class="hero__photo">
+    <img src="photos/bike-hero.webp" width="660" height="440"
+         alt="Зелёный велосипед с плетёной корзиной у открытой двери мастерской">
+  </figure>
+</header>
+
+<main>
+  <section class="calc" id="calc" aria-labelledby="calc-title">
+    <h2 class="calc__title reveal" id="calc-title">Расчёт стоимости</h2>
+    <div class="calc__grid">
+
+      <fieldset class="services" data-reveal-stagger>
+        <legend class="services__legend">Выберите одну или несколько услуг</legend>
+
+        <label class="service reveal">
+          <input class="service__box" type="checkbox" data-price="1200" id="svc-tune" name="service" value="Настройка">
+          <span class="service__name">Настройка</span>
+          <span class="service__price">1&nbsp;200&nbsp;₽</span>
+          <span class="service__check" aria-hidden="true">
+            <svg viewBox="0 0 16 16" focusable="false"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </label>
+
+        <label class="service reveal">
+          <input class="service__box" type="checkbox" data-price="600" id="svc-wash" name="service" value="Мойка">
+          <span class="service__name">Мойка</span>
+          <span class="service__price">600&nbsp;₽</span>
+          <span class="service__check" aria-hidden="true">
+            <svg viewBox="0 0 16 16" focusable="false"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </label>
+
+        <label class="service reveal">
+          <input class="service__box" type="checkbox" data-price="400" id="svc-delivery" name="service" value="Доставка">
+          <span class="service__name">Доставка</span>
+          <span class="service__price">400&nbsp;₽</span>
+          <span class="service__check" aria-hidden="true">
+            <svg viewBox="0 0 16 16" focusable="false"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </label>
+
+        <p class="error" id="err-services" hidden>Выберите хотя бы одну услугу</p>
+      </fieldset>
+
+      <aside class="summary reveal" style="--rd:120ms">
+        <p class="summary__label">Итого</p>
+        <p class="summary__total" id="total" aria-live="polite">0&nbsp;₽</p>
+        <p class="summary__hint" id="hint">Отметьте одну или несколько услуг</p>
+
+        <form id="request" name="request" method="POST" novalidate>
+          <input type="hidden" name="subject" value="Заявка на обслуживание велосипеда">
+          <input type="hidden" name="Итоговая сумма" id="field-total" value="0">
+          <input type="hidden" name="Услуги" id="field-services" value="">
+          <div class="field">
+            <label class="field__label" for="name">Имя</label>
+            <input class="field__input" id="name" name="Имя" type="text" autocomplete="name"
+                   placeholder="Как к вам обращаться">
+            <p class="error" id="err-name" hidden>Укажите имя</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="contact">Телефон или почта</label>
+            <input class="field__input" id="contact" name="Телефон или почта" type="text"
+                   placeholder="+7 900 000-00-00 или name@mail.ru">
+            <p class="error" id="err-contact" hidden>Укажите телефон или почту</p>
+          </div>
+
+          <button class="btn btn--primary btn--block" id="submit-btn" type="submit">Оставить заявку</button>
+          <p class="consent">Нажимая «Оставить заявку», вы соглашаетесь на&nbsp;обработку персональных данных.</p>
+
+          <p class="success" id="success" role="status" aria-live="polite" hidden>
+            <strong id="success-title">Проверка пройдена</strong>
+            <span id="success-note">Тестовый режим: отправка на почту будет подключена при публикации.</span>
+          </p>
+          <p class="send-error" id="send-error" hidden>
+            Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз.
+          </p>
+        </form>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="workshop" aria-labelledby="ws-title">
+    <figure class="workshop__photo reveal">
+      <img src="photos/bike-workshop.webp" width="600" height="400" loading="lazy"
+           alt="Верстак и инструментальная панель в мастерской «Круг»">
+    </figure>
+    <div class="workshop__text reveal" style="--rd:120ms">
+      <h2 id="ws-title">Мастерская</h2>
+      <p>«Круг» — небольшая веломастерская. Настраиваем, моем и&nbsp;готовим велосипеды к&nbsp;сезону. Если не&nbsp;успеваете заехать — отметьте доставку в&nbsp;расчёте, детали согласуем, когда свяжемся с&nbsp;вами.</p>
+      <!-- Проект учебный: контакты условные (адрес и телефон вымышленные). -->
+      <ul class="contacts">
+        <li><span class="contacts__label">Адрес</span><span class="contacts__value">Москва, ул.&nbsp;Нижняя Красносельская, 5, стр.&nbsp;2</span></li>
+        <li><span class="contacts__label">Режим работы</span><span class="contacts__value">Пн–Сб: 10:00–20:00, Вс&nbsp;— выходной</span></li>
+        <li><span class="contacts__label">Телефон</span><span class="contacts__value"><a href="tel:+74951234567">+7&nbsp;495&nbsp;123-45-67</a></span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="works" aria-labelledby="works-title">
+    <h2 class="works__title reveal" id="works-title">Примеры работ</h2>
+    <ul class="works__grid" data-reveal-stagger>
+      <li class="works__card reveal">
+        <img src="photos/bike-tune.webp" width="540" height="360" loading="lazy"
+             alt="Механик настраивает задний переключатель скоростей">
+        <p class="works__name">Настройка</p>
+        <p class="works__price">1&nbsp;200&nbsp;₽</p>
+      </li>
+      <li class="works__card reveal">
+        <img src="photos/bike-wash.webp" width="540" height="360" loading="lazy"
+             alt="Мойка велосипеда: механик смывает грязь с колеса из шланга">
+        <p class="works__name">Мойка</p>
+        <p class="works__price">600&nbsp;₽</p>
+      </li>
+      <li class="works__card reveal">
+        <img src="photos/bike-delivery.webp" width="540" height="360" loading="lazy"
+             alt="Велосипед с корзиной катят к входу в мастерскую">
+        <p class="works__name">Доставка</p>
+        <p class="works__price">400&nbsp;₽</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+  <footer class="footer">
+    <p>Круг · веломастерская, 2026</p>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+

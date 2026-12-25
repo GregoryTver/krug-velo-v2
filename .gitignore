@@ -1,0 +1,12 @@
+# Служебные папки инструментов публикации
+.netlify/
+.wrangler/
+
+# Секреты и локальные env-файлы (значение ключа — только в настройках Vercel)
+.env
+.env.local
+
+# Мусор ОС
+Thumbs.db
+desktop.ini
+.DS_Store
