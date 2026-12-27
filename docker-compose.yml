@@ -1,7 +1,7 @@
 services:
   landing:
     build: .
-    container_name: krug-landing
+    container_name: krug-velo-v2
     ports:
       - "8080:80"
     restart: unless-stopped
